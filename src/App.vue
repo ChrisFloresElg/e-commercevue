@@ -1,26 +1,96 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+
+  <nav class="navbar">
+
+    <h2 class="logo">E-commerce Básica</h2>
+
+    <div class="links">
+      <router-link to="/">Inicio</router-link>
+
+      <router-link to="/cart">
+        Carrito 🛒 ({{ carrito.length }})
+      </router-link>
+    </div>
+
+  </nav>
+
+  <router-view
+    :carrito="carrito"
+    :agregarCarrito="agregarCarrito"
+    :eliminarProducto="eliminarProducto"
+  />
+
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
-
 export default {
-  name: 'App',
-  components: {
-    HelloWorld
+
+  data(){
+    return{
+      carrito: JSON.parse(localStorage.getItem("carrito")) || []
+    }
+  },
+
+  methods:{
+
+    agregarCarrito(producto){
+
+      this.carrito.push(producto)
+
+      localStorage.setItem(
+        "carrito",
+        JSON.stringify(this.carrito)
+      )
+
+    },
+
+    eliminarProducto(id){
+
+      this.carrito = this.carrito.filter(
+        p => p.id !== id
+      )
+
+      localStorage.setItem(
+        "carrito",
+        JSON.stringify(this.carrito)
+      )
+
+    }
+
   }
+
 }
 </script>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
 }
+
+.navbar{
+  background:#1f2937;
+  color:white;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  margin:0;
+}
+
+.links a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.links a.router-link-active{
+  color:#42b983;
+}
+
 </style>
